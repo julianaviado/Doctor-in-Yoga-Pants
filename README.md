@@ -9,8 +9,34 @@ Marketing site for [doctorinyogapants.com](https://doctorinyogapants.com/), rebu
 | `index.html` | Semantic, single-page markup for every section (hero → footer) |
 | `styles.css` | Design tokens, layout, components, responsive breakpoints, reduced-motion support |
 | `script.js` | Mobile nav, marquee tickers, patient-story carousel, intake-form validation, scroll-reveal |
+| `assets/` | Site-owned images, video, and fonts (see below) |
 
-Images, video, and the PP Neue Montreal fonts are served from the original Framer CDN (`framerusercontent.com`); Inter is loaded from Google Fonts. No build step — open `index.html` or serve the folder with any static server:
+## Assets
+
+`index.html` and `styles.css` reference local files under `assets/`:
+
+```
+assets/
+├── images/   # photos, logos, favicons
+├── video/    # hero.mp4
+├── fonts/    # PP Neue Montreal (woff2)
+├── manifest.tsv        # local path → original Framer CDN URL
+└── download-assets.sh  # fetches every asset into place
+```
+
+The binaries are **not** committed. Populate them once, from any machine with
+network access to `framerusercontent.com`:
+
+```sh
+./assets/download-assets.sh
+```
+
+That reads `manifest.tsv` and downloads all 32 assets to their local paths.
+Inter is still loaded from Google Fonts.
+
+## Running locally
+
+No build step — after downloading assets, serve the folder with any static server:
 
 ```sh
 python3 -m http.server 8000
